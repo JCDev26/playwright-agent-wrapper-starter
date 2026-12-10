@@ -26,6 +26,7 @@ concurrency:
 engine:
   id: copilot
   bare: true
+  model-routing: false
 checkout: false
 network: defaults
 tools:

@@ -14,7 +14,7 @@ The model receives the run identifiers, gate decision, confirmed lanes, known ch
 
 ## Maintain the workflow
 
-The Markdown file contains the prompt, engine and permission declarations. GitHub Agentic Workflows **v1.2.2** produced the checked-in Actions YAML. To use another supported engine, change the engine configuration and credential, recompile, and run the offline checks to verify its permissions. [GitHub Agentic Workflows engines](https://github.github.com/gh-aw/reference/engines/) · [Compilation](https://github.github.com/gh-aw/reference/compilation-process/)
+The Markdown file contains the prompt, engine and permission declarations. GitHub Agentic Workflows **v1.2.3** produced the checked-in Actions YAML. The explainer uses the existing Copilot model selection with model routing disabled. To use another supported engine, change the engine configuration and credential, recompile, and run the offline checks to verify its permissions. [GitHub Agentic Workflows engines](https://github.github.com/gh-aw/reference/engines/) · [Compilation](https://github.github.com/gh-aw/reference/compilation-process/)
 
 ```sh
 gh aw compile blocked-run-explainer
