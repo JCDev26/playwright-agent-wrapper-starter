@@ -8,7 +8,7 @@ After `npm ci`, run `npm run --silent quality -- tasks` to choose a quality chec
 | Learn checkpoint memory and steer an active team | [Interactive swarm workshop](docs/checkpoint-workshop.md) |
 | Assess another repository's architectural claims | [Agentic Engineering Reference](https://github.com/JCDev26/agentic-engineering-reference) |
 
-Test a task board on desktop and mobile, measure a real interaction, and give an AI assistant the evidence to explain a failure. The starter uses TypeScript, Playwright Test 1.65.1, and a small HTTP app that runs on your machine.
+Test a task board on desktop and mobile, measure a real interaction, and give an AI assistant the evidence to explain a failure. The starter uses TypeScript, Playwright Test 1.65.2, and a small HTTP app that runs on your machine.
 
 ## Run your first test
 

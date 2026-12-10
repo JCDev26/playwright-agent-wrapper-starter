@@ -31,9 +31,9 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "^22.10.1",
     "tsx": "4.23.15",
-    "typescript": "^5.6.3"
+    "typescript": "^7.0.2"
   }
 }
