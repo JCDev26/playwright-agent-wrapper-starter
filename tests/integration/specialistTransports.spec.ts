@@ -141,6 +141,8 @@ test("a clean job runs security once and gates the reported verdict against inde
   const options = { cwd: root, encoding: "utf8" as const, env: baseEnv };
   execFileSync("git", ["init", "--quiet", "--template="], options);
   execFileSync("git", ["config", "core.autocrlf", "false"], options);
+  // Playwright nests this fixture under its per-test output directory.
+  if (process.platform === "win32") execFileSync("git", ["config", "core.longpaths", "true"], options);
   execFileSync("git", ["add", "--all"], options);
   execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgSign=false",
     "-c", "core.hooksPath=.git/hooks", "commit", "--quiet", "-m", "Isolated transport fixture"], options);
