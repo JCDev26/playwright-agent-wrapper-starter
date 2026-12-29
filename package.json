@@ -30,10 +30,10 @@
     "test:ci": "node scripts/test.cjs --project=unit --project=integration --project=smoke --project=mobile-android --project=mobile-ios"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "@playwright/test": "1.65.1",
-    "@types/node": "^22.10.1",
-    "tsx": "4.23.15",
-    "typescript": "^5.6.3"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.20.7",
+    "tsx": "4.23.18",
+    "typescript": "^7.1.2"
   }
 }

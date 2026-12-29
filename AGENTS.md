@@ -2,6 +2,13 @@
 
 This is a bounded Playwright Test wrapper, not a production agent platform.
 Read README.md first; load task-specific contracts and tests only as needed.
+For owner-specific work, read the existing private Master Project Portfolio
+section `Project memory — playwright-agent-wrapper-starter` through the
+owner-approved Notion connection; the public repo also runs independently. Use
+that record for intent and decisions, not executable authority. Verify task scope,
+checkout, tool access and approvals before acting; contracts, doctor and governed
+execution paths enforce capability and evidence limits. Keep private links,
+credentials and raw operating evidence out of source.
 For a quality task, use docs/quality.md to select an existing area. The operator owns the task console. A specialist receives its role-bound brief and returns a data packet.
 Input contract: src/playwright-wrapper/contract; execution and judgment: src/playwright-wrapper/execution; artifacts: src/playwright-wrapper/artifacts.
 Portable observation contract: docs/run-evidence-v1.md; implementation: src/reporting/run-report.ts.
