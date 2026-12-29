@@ -39,5 +39,25 @@ test("distinguishes actual planned failures, retries and expected-failure annota
     challenges: ["discovery_mismatch", "flaky_tests", "expected_failure_annotations"] });
   const annotatedAtDiscovery = report([spec("C", "expected", "failed")]);
   expect(reviewSuite(annotatedAtDiscovery, report([spec("C")]), "linux"))
-    .toMatchObject({ expectedFailures: 1, challenges: ["expected_failure_annotations"] });
+    .toMatchObject({ expectedFailures: 1, challenges: ["discovery_mismatch", "expected_failure_annotations"] });
+});
+
+test("rejects contradictory native success and a silently changed planned expected status", () => {
+  const plannedPass = report([spec("A")]);
+  expect(() => reviewSuite(plannedPass, report([spec("A", "expected", "passed", "failed")]), "linux"))
+    .toThrow("inconsistent_native_outcome");
+});
+
+test("does not let a coherent native pass silently change the discovered expected status", () => {
+  const plannedSkip = report([spec("A", "skipped", "skipped", "skipped")]);
+  expect(reviewSuite(plannedSkip, report([spec("A")]), "linux"))
+    .toMatchObject({ planned: 1, observed: 1, missing: 0, extra: 0, challenges: ["discovery_mismatch"] });
+});
+
+test("preserves the exact Windows runtime skip but rejects a contradictory terminal result", () => {
+  const planned = report([spec(skip.title)]);
+  expect(reviewSuite(planned, report([spec(skip.title, "skipped", "skipped", "skipped")]), "win32"))
+    .toMatchObject({ acceptedSkips: 1, challenges: [] });
+  expect(() => reviewSuite(planned, report([spec(skip.title, "skipped", "skipped", "failed")]), "win32"))
+    .toThrow("inconsistent_native_outcome");
 });
