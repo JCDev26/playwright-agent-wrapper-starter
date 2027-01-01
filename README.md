@@ -10,6 +10,8 @@ After `npm ci`, run `npm run --silent quality -- tasks` to choose a quality chec
 
 Test a task board on desktop and mobile, measure a real interaction, and give an AI assistant the evidence to explain a failure. The starter uses TypeScript, Playwright Test 1.66.1, and a small HTTP app that runs on your machine.
 
+Playwright is the source of truth for test outcomes. The wrapper demonstrates four cooperating concerns: the [request contract](docs/wrapper-contract.md) bounds permitted inputs, governed execution checks prerequisites and invokes Playwright, [artifact observation](docs/artifact-model.md) preserves native evidence, and [reporting and independent review](docs/contrarian-agent.md) challenge the current result. These controls apply when callers use the governed entry points; this reference does not prevent a host from invoking Playwright directly. Enforcing that boundary across humans, agents and tools is the adopting host's responsibility.
+
 ## Run your first test
 
 Use the Node version in `.nvmrc` or a newer supported Node release.
@@ -17,11 +19,12 @@ Use the Node version in `.nvmrc` or a newer supported Node release.
 ```sh
 npm ci
 npx playwright install chromium
+npm run --silent doctor
 npm run test:smoke
 npm run show-report
 ```
 
-On a fresh Linux runner, use `npx playwright install --with-deps chromium`. In the HTML report, open **add and complete a review task** and choose its trace. Follow the reopen step from the checkbox action to the PATCH response and the open-task counter. For interactive development, run `npx playwright test --ui --project=smoke`.
+On a fresh Linux runner, use `npx playwright install --with-deps chromium`. Doctor checks the current Node runtime, lockfile and installed dependencies, artifact writes and the required browser launch. The npm test and wrapper entry points also check prerequisites before execution; a blocked setup is not a failed product test, and readiness is not a test verdict. In the HTML report, open **add and complete a review task** and choose its trace. Follow the reopen step from the checkbox action to the PATCH response and the open-task counter. For interactive development, run `npx playwright test --ui --project=smoke`.
 
 ## Write your next test
 
@@ -59,7 +62,7 @@ Each specialist exposes one tool over MCP or JSON stdio. The host grants the cli
 | Reporting · `summarize-evidence` | What passed or failed in this job, and which expected evidence is missing or inconclusive? A client can reread the same sealed evidence. | [Interpret a job](docs/reporting-agent.md) |
 | Contrarian · `review-verdict` | Does the pipeline's verdict hold up against independent discovery, native outcomes and the accepted-main measurements? Only `approved` permits advancement. | [Gate a pipeline](docs/contrarian-agent.md) |
 
-On pull requests and pushes to main, the **collect** job runs the suite, Security and Performance and publishes Reporting's summary. The final **verify** job challenges the evidence on a fresh runner, including after a collection failure. Its summary explains whether downstream jobs may proceed. A confirmed failure stays visible when another lane lacks evidence. Maintainers decide whether to merge. [CI workflow](.github/workflows/ci.yml)
+On pull requests and pushes to main, the **collect** job runs the suite, Security and Performance and publishes Reporting's summary. The final **verify** job challenges the evidence on a fresh runner, including after a collection failure. Its summary explains whether downstream jobs may proceed. The gate matches discovered and observed test identities and expected statuses, rejects contradictory native terminal results, and only permits the documented exact Windows skip exception. A confirmed failure stays visible when another lane lacks evidence. Maintainers decide whether to merge. [CI workflow](.github/workflows/ci.yml)
 
 GitHub adopters can lock action dependencies, require the Contrarian check on merges, explain blocked runs on demand, and sign release evidence. The accepted-main and candidate timing measurements share one runner. [GitHub governance and evidence](docs/github-governance.md)
 
